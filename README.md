@@ -55,20 +55,22 @@ Warden est conçu autour d'une architecture modulaire par domaine de test :
 
 ```text
 warden/
-├── cli/                  # point d'entrée CLI
-├── core/                 # moteur principal, configuration, logs
-├── modules/              # modules de test par domaine
-│   ├── recon/            # reconnaissance et énumération
-│   ├── web/              # audit applicatif web
-│   ├── auth/             # brute-force et authentification
-│   ├── network/          # audit de services réseau
-│   └── reporting/        # génération de rapports
-├── utils/                # outils partagés
-├── data/                 # wordlists, payloads, templates
-├── tests/                # tests unitaires / validations
-├── requirements.txt      # dépendances Python
+├── src/
+│   ├── main/java/com/warden/
+│   │   ├── cli/                  # point d'entrée CLI
+│   │   ├── core/                 # moteur principal, configuration, logs
+│   │   ├── modules/              # modules de test par domaine
+│   │   │   ├── recon/            # reconnaissance et énumération
+│   │   │   ├── web/              # audit applicatif web
+│   │   │   ├── auth/             # brute-force et authentification
+│   │   │   ├── network/          # audit de services réseau
+│   │   │   └── reporting/        # génération de rapports
+│   │   └── utils/                # outils partagés
+│   └── test/java/com/warden/     # tests unitaires
+├── data/                         # wordlists, payloads, templates
+├── pom.xml                       # configuration Maven
 ├── README.md
-└── warden.py             # script principal
+└── Warden.java                   # classe principale
 ```
 
 Les modules sont indépendants et peuvent être développés/étendus sans impacter le reste du projet :
@@ -119,8 +121,8 @@ Les modules sont indépendants et peuvent être développés/étendus sans impac
 
 ### Prérequis
 
-- Python 3.10+
-- pip
+- Java 25+
+- Maven 3.8.1+
 - accès réseau pour les tests
 - éventuelles dépendances système selon les modules activés
 
@@ -131,13 +133,16 @@ git clone https://github.com/clarkhawk/warden.git
 cd warden
 ```
 
-### Installer les dépendances
+### Construire le projet
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
-# ou .venv\Scripts\activate  # Windows
-pip install -r requirements.txt
+mvn clean install
+```
+
+### Exécuter Warden
+
+```bash
+mvn exec:java -Dexec.mainClass="com.warden.Warden"
 ```
 
 ---
@@ -147,31 +152,31 @@ pip install -r requirements.txt
 ### Aide générale
 
 ```bash
-python warden.py --help
+java -jar warden.jar --help
 ```
 
 ### Exemple : scanner web
 
 ```bash
-python warden.py scan web --target https://example.com
+java -jar warden.jar scan web --target https://example.com
 ```
 
 ### Exemple : reconnaissance de cible
 
 ```bash
-python warden.py recon --target 192.168.1.0/24
+java -jar warden.jar recon --target 192.168.1.0/24
 ```
 
 ### Exemple : brute-force ciblé
 
 ```bash
-python warden.py auth brute --target http://target.local --user admin --wordlist wordlists/common.txt
+java -jar warden.jar auth brute --target http://target.local --user admin --wordlist wordlists/common.txt
 ```
 
 ### Exemple : génération de rapport
 
 ```bash
-python warden.py report --format json --output results/report.json
+java -jar warden.jar report --format json --output results/report.json
 ```
 
 ---
@@ -179,10 +184,10 @@ python warden.py report --format json --output results/report.json
 ## Exemple de workflow d'audit
 
 ```bash
-python warden.py recon --target 10.0.0.15
-python warden.py scan web --target http://10.0.0.15
-python warden.py auth brute --target http://10.0.0.15 --user admin --wordlist wordlists/rockyou.txt
-python warden.py report --format html --output audits/rapport.html
+java -jar warden.jar recon --target 10.0.0.15
+java -jar warden.jar scan web --target http://10.0.0.15
+java -jar warden.jar auth brute --target http://10.0.0.15 --user admin --wordlist wordlists/rockyou.txt
+java -jar warden.jar report --format html --output audits/rapport.html
 ```
 
 Cette logique permet d'enchaîner les phases classiques d'un audit de sécurité :
