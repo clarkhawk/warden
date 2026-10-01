@@ -1,14 +1,14 @@
 # Warden
 
-## Outil de pentesting modulaire, orienté audit de sécurité
+## Outil d'audit et de pentesting modulaire, orienté sécurité
 
-Warden est un projet de sécurité offensive et d'audit de vulnérabilités conçu comme un outil CLI modulaire, capable de regrouper plusieurs types d'analyses et d'attaques en un seul environnement cohérent.
+Warden est un outil CLI complet et autonome conçu pour réaliser des audits de sécurité et des tests de pénétration. Son architecture modulaire permet d'organiser les différents domaines d'analyse sous une seule interface unifiée, sans dépendre d'outils externes.
 
-L'objectif est simple : fournir un outil complet d'audit et de pentesting, structuré par modules, avec une logique de plugin ou d'extension permettant d'ajouter facilement de nouveaux modules selon le type d'évaluation à réaliser.
+L'objectif est simple : fournir un outil complet et structuré couvrant tous les domaines du pentesting dans un seul environnement cohérent.
 
-Warden est pensé pour couvrir plusieurs domaines du pentest, sans dépendre d'un seul script monolithique. Son architecture vise à séparer les domaines de travail comme :
+Warden couvre plusieurs domaines du pentesting à travers ses propres modules :
 
-- reconnaissance et enumeration
+- reconnaissance et énumération
 - tests web et vulnérabilités applicatives
 - brute-force et tests d'authentification
 - audit de services réseau
@@ -19,28 +19,29 @@ Warden est pensé pour couvrir plusieurs domaines du pentest, sans dépendre d'u
 
 ## Pourquoi Warden ?
 
-Les outils de pentesting sont souvent très spécialisés :
+Les outils de pentesting classiques sont souvent fragmentés et spécialisés :
 
 - Nikto pour les scans web
 - Hydra pour le brute-force
 - Nmap pour la reconnaissance réseau
 - des outils spécifiques pour le test de services, les CMS, etc.
 
-Warden ambitionne de centraliser cette logique dans une plateforme unique, cohérente et extensible.
+Cela oblige les auditeurs à jongler avec une multitude d'outils, de formats de sortie différents et de workflows désynchronisés.
 
-Au lieu d'avoir une multitude d'outils indépendants, l'idée est d'avoir :
+**Warden centralise ces capacités dans un seul outil complet** offrant :
 
 - une interface unifiée en ligne de commande
-- des modules dédiés à chaque domaine de test
-- un moteur central pour la configuration, le lancement, la collecte et le reporting
+- des modules intégrés dédiés à chaque domaine de test
+- un moteur central cohérent pour la configuration, le lancement et le reporting
 - une architecture facilement évolutive selon les besoins d'un audit réel
 
 ---
 
 ## Objectifs du projet
 
+- fournir un outil complet et autonome pour l'audit de sécurité
 - offrir une CLI puissante et lisible
-- organiser les fonctionnalités par modules
+- organiser les fonctionnalités par modules thématiques
 - standardiser les conventions de test et de sortie
 - faciliter l'ajout de nouveaux modules
 - conserver une logique orientée audit et sécurité éthique
@@ -50,18 +51,18 @@ Au lieu d'avoir une multitude d'outils indépendants, l'idée est d'avoir :
 
 ## Architecture prévue
 
-Warden est conçu autour d'une architecture modulaire par type d'attaque :
+Warden est conçu autour d'une architecture modulaire par domaine de test :
 
 ```text
 warden/
 ├── cli/                  # point d'entrée CLI
 ├── core/                 # moteur principal, configuration, logs
-├── modules/              # modules de test par catégorie
-│   ├── recon/
-│   ├── web/
-│   ├── auth/
-│   ├── network/
-│   └── reporting/
+├── modules/              # modules de test par domaine
+│   ├── recon/            # reconnaissance et énumération
+│   ├── web/              # audit applicatif web
+│   ├── auth/             # brute-force et authentification
+│   ├── network/          # audit de services réseau
+│   └── reporting/        # génération de rapports
 ├── utils/                # outils partagés
 ├── data/                 # wordlists, payloads, templates
 ├── tests/                # tests unitaires / validations
@@ -70,45 +71,47 @@ warden/
 └── warden.py             # script principal
 ```
 
-Les modules peuvent être ajoutés indépendamment sans casser le reste du projet :
+Les modules sont indépendants et peuvent être développés/étendus sans impacter le reste du projet :
 
-- recon : découverte de cible, port scan, identification de services
-- web : scan d'applications web, vulnérabilités HTTP, tests de flux
-- auth : brute-force, vérification d'authentification, test d'authentification
-- network : services, sockets, protocoles, inspecteurs divers
-- reporting : génération de rapports, export JSON/HTML/TXT
+- **recon** : découverte de cible, énumération de services, identification de ports ouverts et technologies
+- **web** : scan d'applications web, détection de vulnérabilités HTTP/HTTPS, tests de flux applicatif
+- **auth** : brute-force, vérification d'authentification, validation de méthodes d'accès
+- **network** : audit de services réseau, détection de versions, inspection de protocoles
+- **reporting** : génération de rapports, export JSON/HTML/TXT, structuration des preuves
 
 ---
 
 ## Modules visés
 
 ### 1. Reconnaissance
-- identification de cibles
-- enumeration d'host et de services
-- détection de ports ouverts
-- reconnaissance de technologies et de composants
+- identification et énumération de cibles
+- détection de ports ouverts et de services actifs
+- identification de technologies et de versions
+- cartographie de l'infrastructure
 
 ### 2. Audit web
 - détection de vulnérabilités HTTP/HTTPS
 - tests de présence de fichiers sensibles
-- scan de headers et de configuration
-- identification de CMS / frameworks / composants
+- analyse de headers et de configuration
+- identification de CMS, frameworks et composants vulnérables
 
 ### 3. Authentification et brute-force
-- tests de login
-- recherche de comptes faibles
+- tests de login et d'authentification
+- recherche de comptes et de mots de passe faibles
 - validation de méthodes d'authentification
-- support de wordlists et d'attaque ciblée
+- support de wordlists personnalisées et d'attaques ciblées
 
 ### 4. Réseau et services
-- scan de services
-- détection de ports et de versions
-- validation de configuration réseau
+- audit de services réseau actifs
+- détection de ports et de versions de services
+- analyse de configuration réseau
+- validation de sécurité des protocoles
 
 ### 5. Reporting
-- synthèse des résultats
-- export des données dans plusieurs formats
-- structuration des preuves d'audit
+- synthèse des résultats d'audit
+- export des données dans plusieurs formats (JSON, HTML, TXT)
+- structuration des preuves et des vulnérabilités trouvées
+- génération de rapports d'audit complets
 
 ---
 
@@ -118,7 +121,7 @@ Les modules peuvent être ajoutés indépendamment sans casser le reste du proje
 
 - Python 3.10+
 - pip
-- accès réseau si des outils externes sont utilisés
+- accès réseau pour les tests
 - éventuelles dépendances système selon les modules activés
 
 ### Cloner le projet
@@ -159,7 +162,7 @@ python warden.py scan web --target https://example.com
 python warden.py recon --target 192.168.1.0/24
 ```
 
-### Exemple : bruteforce ciblé
+### Exemple : brute-force ciblé
 
 ```bash
 python warden.py auth brute --target http://target.local --user admin --wordlist wordlists/common.txt
@@ -182,13 +185,13 @@ python warden.py auth brute --target http://10.0.0.15 --user admin --wordlist wo
 python warden.py report --format html --output audits/rapport.html
 ```
 
-Cette logique permet d'enchaîner les phases classiques d'un audit :
+Cette logique permet d'enchaîner les phases classiques d'un audit de sécurité :
 
-1. découverte
-2. reconnaissance
-3. scan technique
-4. validation des vulnérabilités
-5. rapport final
+1. découverte et reconnaissance
+2. scan technique approfondi
+3. validation des vulnérabilités
+4. tests d'authentification
+5. rapport final d'audit
 
 ---
 
@@ -211,24 +214,24 @@ L'usage non autorisé de ce type d'outil est illégal et dangereux.
 
 ### Version courte terme
 - mise en place de la CLI principale
-- architecture modulaire
-- premier module de reconnaissance
+- architecture modulaire de base
+- premier module de reconnaissance fonctionnel
 - module web basique
 - génération de logs et de sortie structurée
 
 ### Version intermédiaire
-- moteur de plugins
-- support multi-cibles
+- moteur de plugins pour extensibilité
+- support multi-cibles et batch
 - fichier de configuration centralisé
-- rapports détaillés
+- rapports détaillés et exploitables
 - support de wordlists et templates de test
 
 ### Version longue terme
-- modules avancés de scan
-- gestion de résultats persistants
-- export enrichi
-- intégration de workflows de test automatisés
-- grande extensibilité pour l'audit de production
+- modules avancés de scan (vulnérabilités spécifiques, exploits)
+- persistence et historique des résultats
+- export enrichi avec preuves et évidence
+- workflows de test automatisés
+- grande extensibilité pour l'audit en production
 
 ---
 
@@ -238,7 +241,7 @@ Les contributions sont les bienvenues.
 
 Si tu veux participer au projet :
 
-- ouvre une issue pour proposer une fonctionnalité
+- ouvre une issue pour proposer une fonctionnalité ou signaler un bug
 - crée une branche de travail
 - implémente le module ou l'amélioration
 - ajoute ou mets à jour les tests
@@ -248,20 +251,12 @@ Si tu veux participer au projet :
 
 ## Licence
 
-Ce projet est développé dans une logique de sécurité éthique et de recherche. La licence exacte doit être définie selon le contexte du dépôt. Par défaut, il est conseillé d'utiliser une licence open source compatible avec l'usage de sécurité et la contribution communautaire.
+Ce projet est développé dans une logique de sécurité éthique et de recherche. La licence sera définie selon le contexte du dépôt et les besoins du projet.
 
 ---
 
 ## Résumé
 
-Warden vise à devenir un outil d'audit et de pentesting modulaire, orienté CLI, avec une architecture pensée pour la flexibilité, l'extensibilité et le travail par domaine technique.
+Warden est un outil d'audit et de pentesting complet, modulaire et autonome. Son architecture CLI cohérente centralise les capacités de test dans un seul environnement structuré, sans dépendre d'outils externes.
 
-C'est un projet ambitieux : il cherche à rassembler des capacités de test et de détection de vulnérabilités sous une seule interface structurée, tout en restant clair, maintenable et évolutif.
-
----
-
-## À propos du projet
-
-Warden est un projet de sécurité et d'audit de vulnérabilités, développé pour assister les tests de sécurité de manière structurée, modulaire et orientée résultats.
-
-Le but n'est pas d'être un simple script isolé, mais une base solide pour un framework d'audit complet et extensible.
+C'est un projet ambitieux : il fournit une base solide pour réaliser des audits de sécurité complets et professionnels, de manière organisée et extensible.
