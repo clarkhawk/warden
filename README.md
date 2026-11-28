@@ -22,29 +22,47 @@ Warden est un outil pédagogique, focalisé sur la détection automatique de fai
 
 ## Installation
 
-\`\`\`bash
-git clone https://github.com/<ton-compte>/warden.git
+```bash
+git clone https://github.com/clarkhawk/warden.git
 cd warden
 mvn clean install
-\`\`\`
+```
 
 ## Utilisation
 
-\`\`\`bash
+```bash
 java -jar target/warden.jar https://example.com
 java -jar target/warden.jar https://example.com --verbose
-\`\`\`
+```
 
 ## Structure du projet
 
-\`\`\`
-src/main/java/warden/
-├── Warden.java        # point d'entrée
-├── console/           # banner et affichage
-├── core/               # interface SecurityCheck, ScanResult, moteur
-├── checks/             # chaque vérification (headers, SSL, XSS, ports)
-└── report/             # génération du rapport
-\`\`\`
+```
+.
+├── docs
+│   ├── dev
+│   │   ├── API.md
+│   │   ├── ARCHITECTURE.md
+│   │   └── CONTRIBUTING.md
+│   └── user
+│       ├── GETTING_STARTED.md
+│       └── USAGE.md
+├── pom.xml
+├── README.md
+├── src
+│   └── main
+│       ├── java
+│       │   └── warden
+│       │       ├── checks
+│       │       ├── console
+│       │       │   └── Banner.java
+│       │       ├── core
+│       │       ├── report
+│       │       └── Warden.java
+│       └── resources
+│           └── banner.txt
+└── target
+```
 
 ## Avertissement légal
 
