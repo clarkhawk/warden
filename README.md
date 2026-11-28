@@ -70,7 +70,7 @@ Warden ne doit être utilisé que sur des cibles dont vous avez l'autorisation e
 
 ## Auteurs
 
-Projet réalisé à trois dans le cadre d'un apprentissage de Java.
+-------
 
 ## Licence
 
